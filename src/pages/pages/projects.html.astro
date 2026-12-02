@@ -1,0 +1,24 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import '../../styles/global.css';
+---
+<SiteLayout title="Projects — Sameer Raza">
+  <SiteHeader />
+  <main class="page-wrap">
+    <header class="page-intro">
+      <p class="kicker">Things made and making</p>
+      <h1>Projects</h1>
+      <p>projects i am built or building.</p>
+    </header>
+    <ul class="project-directory">
+      <li>
+        <div><span class="project-number">01</span><h2><a href="https://www.calisthenicshabits.com">Calisthenics Habits ↗</a></h2></div>
+        <p>Side Project #1 · launched June 2026.</p>
+        <div class="project-links"><a href="/posts/calihabits.html">Read the project note</a><a href="https://www.instagram.com/calisthenicshabits">Instagram ↗</a><a href="https://www.x.com/thecalihabits">X ↗</a><a href="https://www.youtube.com/calisthenicshabits">YouTube ↗</a></div>
+      </li>
+    </ul>
+  </main>
+  <SiteFooter />
+</SiteLayout>

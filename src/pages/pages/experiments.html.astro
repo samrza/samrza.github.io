@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import '../../styles/global.css';
+const illustrations={ 'flags-learn': {src:'/experiments/world-flags.svg', alt:'Illustrated study sheet of world flags'}, 'map-learn': {src:'/experiments/world-maps.svg', alt:'Illustrated map with a marked learning route'} };
+const posts=(await getCollection('writing',({data})=>data.published)).filter(p=>['flags-learn','map-learn'].includes(p.id.replace(/\.md$/,''))).sort((a,b)=>a.data.pubDate.valueOf()-b.data.pubDate.valueOf());
+const cards=posts.map(post=>({post, illustration:illustrations[post.id.replace(/\.md$/,'') as keyof typeof illustrations]}));
+---
+<SiteLayout title="Experiments — Sameer Raza"><SiteHeader /><main class="page-wrap"><header class="page-intro"><p class="kicker">Learning out in the open</p><h1>Experiments</h1></header><div class="experiment-grid">{cards.map(({post,illustration})=><a class="experiment-card" href={`/posts/${post.id.replace(/\.md$/, '')}.html`}><img src={illustration.src} alt={illustration.alt} /><div><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase()}</time><h2>{post.data.title}</h2><span>Read experiment ↗</span></div></a>)}</div></main><SiteFooter /></SiteLayout>

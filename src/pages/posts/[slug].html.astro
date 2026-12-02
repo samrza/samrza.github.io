@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import '../../styles/global.css';
+export async function getStaticPaths() {
+  const all = await getCollection('writing');
+  return all.map((entry) => ({ params: { slug: entry.id.replace(/\.md$/, '') }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const date = entry.data.pubDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' });
+---
+<SiteLayout title={entry.data.seoTitle ?? entry.data.title} description={entry.data.title}>
+  <SiteHeader />
+  <main class="post-wrap">
+    <header class="post-head"><h1>{entry.data.title}</h1><div class="meta">{date}{entry.data.readingTime && ` · ${entry.data.readingTime} min read`}</div></header>
+    <article class="prose"><Content /></article>
+    <p class="text-link" style="margin-top:36px"><a href="/pages/blog.html">← All writing</a></p>
+  </main>
+  <SiteFooter />
+</SiteLayout>

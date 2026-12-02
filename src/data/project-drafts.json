@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Link Analytics API",
+    "status": "unpublished-draft",
+    "stack": "node.js · postgresql · redis",
+    "description": "generates short links, tracks click events, and stores analytics with optimized reads."
+  },
+  {
+    "title": "Internship Tracker API",
+    "status": "unpublished-draft",
+    "stack": "node.js · mongodb",
+    "description": "tracks applications, status, and notes with user-specific queries and clean schema design."
+  },
+  {
+    "title": "System Design Notes Repo",
+    "status": "unpublished-draft",
+    "stack": "markdown · diagrams · repository",
+    "description": "architecture notes and trade-offs from practical system design study."
+  }
+]

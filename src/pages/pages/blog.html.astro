@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import '../../styles/global.css';
+const posts = (await getCollection('writing', ({ data }) => data.published)).sort((a,b) => b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
+const label=(d:Date)=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toLowerCase();
+---
+<SiteLayout title="Writing — Sameer Raza"><SiteHeader /><main class="page-wrap"><header class="page-intro"><p class="kicker">Notebook · 13 entries</p><h1>Writing</h1><p>Notes, projects, questions, and things I’m learning along the way.</p></header><ul class="article-list">{posts.map(post=><li><time class="date" datetime={post.data.pubDate.toISOString()}>{label(post.data.pubDate)}</time><div><a href={`/posts/${post.id.replace(/\.md$/, '')}.html`}>{post.data.title}</a>{post.data.tags.length>0&&<span class="summary">{post.data.tags.join(' · ')}</span>}</div></li>)}</ul></main><SiteFooter /></SiteLayout>

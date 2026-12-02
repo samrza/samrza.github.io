@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import '../styles/global.css';
+const entries = (await getCollection('writing', ({ data }) => data.published)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const recent = entries.slice(0, 3);
+const dateLabel = (date: Date) => date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }).toUpperCase();
+---
+<SiteLayout title="Sameer Raza — Personal journal & archive">
+  <div class="home-page">
+    <header class="site-header home-header">
+      <div class="home-identity">
+        <a class="wordmark" href="/" aria-label="Sameer, home">Sameer</a>
+        <div class="identity-note"><strong>Personal Journal</strong><span>Developer&nbsp; / &nbsp;Camping&nbsp; / &nbsp;Mountaineering</span></div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a class="current-page" href="/">Home</a>
+        <a href="/pages/blog.html">Writing</a>
+        <a href="/pages/projects.html">Projects</a>
+        <a href="/pages/experiments.html">Experiments</a>
+        <a href="/pages/about.html">About</a>
+      </nav>
+    </header>
+
+    <main class="home-main">
+      <section class="top-story">
+        <div class="intro-block">
+          <h1>A record of things built, learned, explored and <em>observed.</em></h1>
+          <p class="hero-copy">backend developer focused on node.js.<br />building small APIs, exploring system design, and into camping and mountaineering.</p>
+          <div class="hero-links"><a href="https://github.com/samrza">GitHub ↗</a><a href="https://x.com/samrza_">Twitter ↗</a><a href="mailto:mdsamrza@gmail.com">Email ↗</a></div>
+        </div>
+        <figure class="mountain-photo-wrap">
+          <img class="mountain-photo" src="https://images.unsplash.com/photo-1778562427189-015cfcb938ce?auto=format&fit=crop&w=1800&q=85" alt="Hikers crossing a green valley toward the mountains of Ladakh" fetchpriority="high" />
+          <figcaption class="photo-note"><span>Ladakh<br />May 2026</span><a href="https://unsplash.com/photos/hikers-walk-through-a-green-valley-towards-mountains-NAQxpvzlKNY" aria-label="Photograph by Abdul Kayum on Unsplash">—</a></figcaption>
+          <span class="photo-credit">Markha Valley, Ladakh · Photograph by Abdul Kayum</span>
+        </figure>
+      </section>
+
+      <section class="home-columns" aria-label="Highlights">
+        <section class="home-column projects-column" id="projects">
+          <a class="column-title" href="/pages/projects.html"><span>Projects</span><i></i><b>→</b></a>
+          <ul class="project-teasers">
+            <li>
+              <a class="teaser-name" href="https://www.calisthenicshabits.com">Calisthenics Habits <sup>↗</sup></a>
+              <p>Side Project #1 · launched June 2026.</p>
+              <div class="teaser-links"><a href="/posts/calihabits.html">Project notes</a><a href="https://www.instagram.com/calisthenicshabits">Instagram</a><a href="https://www.x.com/thecalihabits">X</a><a href="https://www.youtube.com/calisthenicshabits">YouTube</a></div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="home-column writing-column" id="writing">
+          <a class="column-title" href="/pages/blog.html"><span>Writing</span><i></i><b>→</b></a>
+          <ul class="home-writing-list">
+            {recent.map((entry) => <li><time datetime={entry.data.pubDate.toISOString()}>{dateLabel(entry.data.pubDate)}</time><div><a href={`/posts/${entry.id.replace(/\.md$/, '')}.html`}>{entry.data.title}</a><p>{entry.data.readingTime ? `${entry.data.readingTime} min read` : 'Journal entry'}</p></div></li>)}
+          </ul>
+        </section>
+
+        <section class="home-column experiments-column" id="experiments">
+          <a class="column-title" href="/pages/experiments.html"><span>Experiments</span><i></i><b>→</b></a>
+          <div class="experiment-teasers">
+            <a class="experiment-teaser" href="/posts/flags-learn.html"><img src="/experiments/world-flags.svg" alt="Illustrated study sheet of world flags" /><span>Challenge 1 : learning world flags</span></a>
+            <a class="experiment-teaser" href="/posts/map-learn.html"><img src="/experiments/world-maps.svg" alt="Illustrated map with a marked learning route" /><span>Challenge 2 : learning maps in 7 days</span></a>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="home-footer">
+      <div class="currently-line"><em>Currently</em><span>backend engineering with Node.js</span><b>/</b><span>studying system design</span><b>/</b><span>camping, mountaineering &amp; running</span><a href="/pages/now.html">More ↗</a></div>
+      <img class="camp-sketch" src="/images/mountain-camp-sketch.png" alt="Mountain campsite illustration with a tent and trees" />
+    </footer>
+  </div>
+</SiteLayout>

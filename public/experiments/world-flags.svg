@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" fill="none">
+  <rect width="480" height="280" rx="4" fill="#eee5d5"/>
+  <g stroke="#6d6251" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M33 98c32-23 68-33 104-25l19 16 32-7 24 15 30-4 13 18-18 14-33 1-17 18-26-8-17 21-23-10-9-26-24-8-9-17-33 6-16-4Zm132 91 19 9 12 23-10 21-12-9-7-25-14-9Zm84-110 38-8 31 12 4 13-30 12-32-3-20-16Zm36 66 24-7 20 12 27-2 19 14-12 15-35-2-20 12-21-10-10-18Z" fill="#d8cbb7" stroke-width="1.2"/>
+    <path d="m47 91 15-11 18 1m17-5 21-3 19 9m53 12 19 10m-35 12 20 10m65-17 20 3m48-36 16 7m-6 17 22 3m-61 30 19-5 19 11m25-4 19 13" stroke-width=".8"/>
+    <path d="M341 39v40m0-40 55 12-55 13" stroke-width="1.2"/>
+  </g>
+  <g stroke="#695d4c" stroke-width=".8">
+    <rect x="300" y="109" width="67" height="38" rx="2" fill="#f8f2e8"/><path d="M301 122h65"/><path d="M322 110v36" stroke="#8b7458"/><path d="M344 110v36" stroke="#71816b"/>
+    <rect x="372" y="165" width="66" height="38" rx="2" fill="#f8f2e8"/><path d="M373 178h64"/><path d="M394 166v36" stroke="#8b7458"/><path d="M416 166v36" stroke="#71816b"/>
+    <rect x="282" y="181" width="70" height="40" rx="2" fill="#f8f2e8"/><path d="M283 194h68"/><path d="M305 182v38" stroke="#71816b"/><path d="M328 182v38" stroke="#8b7458"/>
+  </g>
+  <text x="28" y="250" fill="#5c5245" font-family="Georgia,serif" font-size="19" font-style="italic">A study of world flags</text>
+  <path d="M28 258c75-5 122 2 197-2" stroke="#9a8b76" stroke-width="1"/>
+</svg>
