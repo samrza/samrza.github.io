@@ -1,6 +1,6 @@
-# Sameer Raza — personal archive
+# Sameer — personal site
 
-A static Astro rebuild of the existing personal website. Article content lives in `src/content/writing/` as Markdown collection entries. The original `.html` article routes are retained.
+A simple, responsive personal homepage for Sameer. It includes an introduction, a dated writing index, a travel photograph, and a light/dark theme toggle.
 
 ## Local development
 
@@ -9,17 +9,10 @@ npm ci
 npm run dev
 ```
 
-## Build and preview
+## Build
 
 ```sh
 npm run build
-npm run preview
 ```
 
-The build runs Astro diagnostics, generates the static site, then flattens the generated HTML routes so GitHub Pages serves the original `.html` paths directly.
-
-## Deployment
-
-`.github/workflows/deploy.yml` builds and deploys on pushes to `main` or a manual workflow run. The repository’s Pages source must be set to GitHub Actions. The original ZIP did not include Git metadata or GitHub repository settings, and this local rebuild has not been published.
-
-See [the migration report](docs/MIGRATION-REPORT.md) for content counts, route coverage, source caveats, and verification.
+GitHub Actions builds the static site and deploys it to GitHub Pages whenever `main` is updated.
