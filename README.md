@@ -1,6 +1,6 @@
 # Sameer — personal site
 
-A simple personal homepage with a dark theme by default, a custom favicon, and a date-grouped archive linking to all 13 published articles. Article text and its supporting images live in `src/content/writing/` and `public/images/`.
+A simple personal homepage with a dark theme by default, a custom favicon, a downloadable resume, sample project concepts, and a date-grouped archive linking to all 13 published articles. Article text and its supporting images live in `src/content/writing/` and `public/images/`.
 
 ## Local development
 
