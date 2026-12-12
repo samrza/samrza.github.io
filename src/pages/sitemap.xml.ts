@@ -3,7 +3,12 @@ import { getCollection } from 'astro:content';
 
 export const GET: APIRoute = async () => {
   const posts = await getCollection('writing', ({ data }) => data.published);
-  const paths = ['/', ...posts.map((post) => `/posts/${post.id.replace(/\.md$/, '')}.html`)];
+  const paths = [
+    '/',
+    '/writing.html',
+    '/projects.html',
+    ...posts.map((post) => `/posts/${post.id.replace(/\.md$/, '')}.html`),
+  ];
   const urls = paths
     .map((path) => `<url><loc>https://samrza.github.io${path}</loc></url>`)
     .join('');

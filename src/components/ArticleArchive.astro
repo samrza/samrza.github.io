@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+const entries = (await getCollection('writing', ({ data }) => data.published))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const years = new Map<number, Map<number, typeof entries>>();
+for (const entry of entries) {
+  const year = entry.data.pubDate.getFullYear();
+  const month = entry.data.pubDate.getMonth();
+  if (!years.has(year)) years.set(year, new Map());
+  const months = years.get(year)!;
+  if (!months.has(month)) months.set(month, []);
+  months.get(month)!.push(entry);
+}
+const archive = [...years.entries()].map(([year, months]) => ({
+  year,
+  months: [...months.entries()].map(([month, posts]) => ({
+    name: new Date(year, month, 1).toLocaleDateString('en-US', { month: 'long' }),
+    posts,
+  })),
+}));
+---
+{archive.map(({ year, months }) => (
+  <div class="archive-year">
+    <h3>{year}</h3>
+    <div class="year-list">
+      {months.map(({ name, posts }) => (
+        <div class="archive-month">
+          <h4>{name}</h4>
+          <div class="article-list">
+            {posts.map((entry) => (
+              <a class="article" href={`/posts/${entry.id.replace(/\.md$/, '')}.html`}>
+                <time datetime={entry.data.pubDate.toISOString()}>{entry.data.pubDate.toLocaleDateString('en-GB', { day: '2-digit' })}</time>
+                <span class="article-title">{entry.data.title}</span>
+                <span class="article-arrow" aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+))}

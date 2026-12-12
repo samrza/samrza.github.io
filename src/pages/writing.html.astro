@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import ArticleArchive from '../components/ArticleArchive.astro';
+---
+<SiteLayout title="Writing — Sameer" description="All writing by Sameer, organized by date.">
+  <SiteHeader post />
+  <main class="wrap listing-page">
+    <a class="back-link" href="/#writing">← Back to home</a>
+    <header class="listing-heading"><p class="eyebrow">THE ARCHIVE</p><h1>All writing</h1><p>Articles, notes, and things I've learned along the way.</p></header>
+    <ArticleArchive />
+  </main>
+</SiteLayout>
