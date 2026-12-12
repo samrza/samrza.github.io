@@ -5,7 +5,7 @@ pubDate: 2026-05-31
 updatedDate: ""
 categories: []
 tags: []
-sourceUrl: "/posts/habit.html"
+sourceUrl: "/posts/habit/"
 published: true
 readingTime: "6"
 ---

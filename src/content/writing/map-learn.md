@@ -5,7 +5,7 @@ pubDate: 2026-09-06
 updatedDate: ""
 categories: []
 tags: []
-sourceUrl: "/posts/map-learn.html"
+sourceUrl: "/posts/map-learn/"
 published: true
 readingTime: "5"
 ---

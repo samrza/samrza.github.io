@@ -5,7 +5,7 @@ pubDate: 2026-05-11
 updatedDate: ""
 categories: []
 tags: []
-sourceUrl: "/posts/products-i-am-using.html"
+sourceUrl: "/posts/products-i-am-using/"
 published: true
 readingTime: "5"
 ---

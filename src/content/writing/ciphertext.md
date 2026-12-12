@@ -5,7 +5,7 @@ pubDate: 2026-03-05
 updatedDate: ""
 categories: []
 tags: []
-sourceUrl: "/posts/ciphertext.html"
+sourceUrl: "/posts/ciphertext/"
 published: true
 readingTime: "4"
 ---

@@ -5,9 +5,9 @@ export const GET: APIRoute = async () => {
   const posts = await getCollection('writing', ({ data }) => data.published);
   const paths = [
     '/',
-    '/writing.html',
-    '/projects.html',
-    ...posts.map((post) => `/posts/${post.id.replace(/\.md$/, '')}.html`),
+    '/writing/',
+    '/projects/',
+    ...posts.map((post) => `/posts/${post.id.replace(/\.md$/, '')}/`),
   ];
   const urls = paths
     .map((path) => `<url><loc>https://samrza.github.io${path}</loc></url>`)

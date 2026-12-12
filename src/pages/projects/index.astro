@@ -1,23 +1,23 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import { sampleProjects } from '../data/projects';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { projects } from '../../data/projects';
 ---
-<SiteLayout title="Projects — Sameer" description="Sample project concepts from Sameer's portfolio.">
+<SiteLayout title="Projects — Sameer" description="Projects from Sameer's portfolio.">
   <SiteHeader post />
   <main class="wrap listing-page">
     <a class="back-link" href="/#projects">← Back to home</a>
     <header class="listing-heading"><h1>Projects</h1><p>A few ideas I'm exploring.</p></header>
     <div class="project-directory">
-      {sampleProjects.map((project, index) => (
-        <article class="directory-project">
+      {projects.map((project, index) => (
+        <a class="directory-project" href={`/projects/${project.slug}/`}>
           <span class="directory-number">{String(index + 1).padStart(2, '0')}</span>
           <div class="directory-project-copy">
             <div class="directory-title"><h2>{project.name}</h2></div>
             <p>{project.description}</p>
             <div class="project-tags">{project.tags.map((tag) => <span>{tag}</span>)}</div>
           </div>
-        </article>
+        </a>
       ))}
     </div>
   </main>

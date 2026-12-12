@@ -5,7 +5,7 @@ pubDate: 2026-09-06
 updatedDate: ""
 categories: []
 tags: []
-sourceUrl: "/posts/flags-learn.html"
+sourceUrl: "/posts/flags-learn/"
 published: true
 readingTime: "5"
 ---

@@ -5,7 +5,7 @@ pubDate: 2026-06-13
 updatedDate: ""
 categories: []
 tags: []
-sourceUrl: "/posts/paul-wade-advice-beyond-training.html"
+sourceUrl: "/posts/paul-wade-advice-beyond-training/"
 published: true
 readingTime: "6"
 ---

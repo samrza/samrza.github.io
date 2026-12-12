@@ -5,7 +5,7 @@ pubDate: 2026-04-28
 updatedDate: ""
 categories: []
 tags: []
-sourceUrl: "/posts/2025gearpost.html"
+sourceUrl: "/posts/2025gearpost/"
 published: true
 readingTime: "5"
 ---

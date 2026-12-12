@@ -5,7 +5,7 @@ pubDate: 2026-06-23
 updatedDate: ""
 categories: []
 tags: []
-sourceUrl: "/posts/smallbig.html"
+sourceUrl: "/posts/smallbig/"
 published: true
 readingTime: "5"
 ---

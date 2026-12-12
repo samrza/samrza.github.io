@@ -5,7 +5,7 @@ pubDate: 2026-04-28
 updatedDate: ""
 categories: []
 tags: []
-sourceUrl: "/posts/post-template.html"
+sourceUrl: "/posts/post-template/"
 published: false
 readingTime: "5"
 ---

@@ -5,7 +5,7 @@ pubDate: 2026-06-01
 updatedDate: ""
 categories: []
 tags: []
-sourceUrl: "/posts/calihabits.html"
+sourceUrl: "/posts/calihabits/"
 published: true
 readingTime: "3"
 ---
