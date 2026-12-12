@@ -1,6 +1,6 @@
 # Sameer — personal site
 
-A simple, responsive personal homepage for Sameer. It includes an introduction, a dated writing index, a travel photograph, and a light/dark theme toggle.
+A simple personal homepage with a dark theme by default, a custom favicon, and a date-grouped archive linking to all 13 published articles. Article text and its supporting images live in `src/content/writing/` and `public/images/`.
 
 ## Local development
 

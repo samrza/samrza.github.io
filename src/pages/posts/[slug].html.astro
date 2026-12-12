@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('writing', ({ data }) => data.published);
+  return entries.map((entry) => ({
+    params: { slug: entry.id.replace(/\.md$/, '') },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const date = entry.data.pubDate.toLocaleDateString('en-GB', {
+  day: '2-digit', month: 'long', year: 'numeric',
+});
+---
+<SiteLayout title={`${entry.data.title} — Sameer`} description={entry.data.title}>
+  <SiteHeader post />
+  <main class="post-wrap">
+    <a class="post-back" href="/#writing">← All writing</a>
+    <header class="post-head">
+      <h1>{entry.data.title}</h1>
+      <div class="meta">{date}{entry.data.readingTime && ` · ${entry.data.readingTime} min read`}</div>
+    </header>
+    <article class="prose"><Content /></article>
+  </main>
+</SiteLayout>

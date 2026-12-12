@@ -1,12 +1,30 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { getCollection } from 'astro:content';
+const entries = (await getCollection('writing', ({ data }) => data.published))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const yearGroups = new Map<number, Map<number, typeof entries>>();
+for (const entry of entries) {
+  const date = entry.data.pubDate;
+  const year = date.getFullYear();
+  const month = date.getMonth();
+  if (!yearGroups.has(year)) yearGroups.set(year, new Map());
+  const months = yearGroups.get(year)!;
+  if (!months.has(month)) months.set(month, []);
+  months.get(month)!.push(entry);
+}
+const archive = [...yearGroups.entries()].map(([year, months]) => ({
+  year,
+  months: [...months.entries()].map(([month, posts]) => ({
+    name: new Date(year, month, 1).toLocaleDateString('en-US', { month: 'long' }),
+    posts,
+  })),
+}));
 ---
 
 <SiteLayout title="Sameer — software engineer, traveler, writer" description="Sameer is a third-year computer science student exploring software engineering, travel, and writing.">
-<header class="topbar">
-    <a class="brand" href="#home" aria-label="Sameer home">sameer<span>.</span></a>
-    <div class="header-actions"><nav aria-label="Main navigation"><a href="#writing">WRITING</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav><button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-icon" aria-hidden="true">☾</span></button></div>
-  </header>
+<SiteHeader />
 
   <main id="home">
     <section class="intro wrap">
@@ -25,26 +43,27 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
     <section class="writing wrap" id="writing">
       <div class="section-heading"><h2>Writing</h2><span>Notes from life, learning &amp; the road</span></div>
-      <div class="archive-year">
-        <h3>2026</h3>
-        <div class="year-list">
-          <div class="archive-month">
-            <h4>July</h4>
-            <div class="article-list">
-              <a class="article" href="#article-one"><time datetime="2026-07-18">18</time><span class="article-title">A few thoughts on learning to build</span><span class="article-arrow">↗</span></a>
-              <a class="article" href="#article-two"><time datetime="2026-07-09">09</time><span class="article-title">Taking the slower road</span><span class="article-arrow">↗</span></a>
-              <a class="article" href="#article-three"><time datetime="2026-07-02">02</time><span class="article-title">A weekend in the hills</span><span class="article-arrow">↗</span></a>
-            </div>
-          </div>
-          <div class="archive-month">
-            <h4>June</h4>
-            <div class="article-list">
-              <a class="article" href="#article-four"><time datetime="2026-06-21">21</time><span class="article-title">What I'm curious about lately</span><span class="article-arrow">↗</span></a>
-              <a class="article" href="#article-five"><time datetime="2026-06-04">04</time><span class="article-title">A notebook for the in-between</span><span class="article-arrow">↗</span></a>
-            </div>
+      {archive.map(({ year, months }) => (
+        <div class="archive-year">
+          <h3>{year}</h3>
+          <div class="year-list">
+            {months.map(({ name, posts }) => (
+              <div class="archive-month">
+                <h4>{name}</h4>
+                <div class="article-list">
+                  {posts.map((entry) => (
+                    <a class="article" href={`/posts/${entry.id.replace(/\.md$/, '')}.html`}>
+                      <time datetime={entry.data.pubDate.toISOString()}>{entry.data.pubDate.toLocaleDateString('en-GB', { day: '2-digit' })}</time>
+                      <span class="article-title">{entry.data.title}</span>
+                      <span class="article-arrow" aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
-      </div>
+      ))}
     </section>
 
     <section class="about wrap" id="about">
@@ -54,23 +73,4 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   </main>
 
   <footer class="wrap" id="contact"><div><h2>Say hello</h2><a class="email-link" href="mailto:mdsamrza@gmail.com">mdsamrza@gmail.com <span>↗</span></a></div><div class="footer-links"><a href="https://github.com/samrza">GitHub</a><a href="https://x.com/samrza_">X</a></div><small>© 2026 SAMEER</small></footer>
-  <script>
-    const themeButton = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
-    const savedTheme = localStorage.getItem('sameer-theme');
-    if (savedTheme === 'dark') document.body.classList.add('dark');
-    function syncThemeButton() {
-      const dark = document.body.classList.contains('dark');
-      const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
-      themeButton.setAttribute('aria-label', label);
-      themeButton.setAttribute('title', label);
-      const icon = themeButton.querySelector('.theme-icon');
-      if (icon) icon.textContent = dark ? '☼' : '☾';
-    }
-    syncThemeButton();
-    themeButton.addEventListener('click', () => {
-      const dark = document.body.classList.toggle('dark');
-      localStorage.setItem('sameer-theme', dark ? 'dark' : 'light');
-      syncThemeButton();
-    });
-  </script>
 </SiteLayout>
